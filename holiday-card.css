@@ -1,0 +1,174 @@
+/*
+  HOLIDAY CARD 2026
+  Seasonal greeting overlay. Delete this file after New Year's,
+  along with holiday-card.js, img/holiday-card-2026.jpg,
+  and the marked block in index.html.
+*/
+
+.holiday-card {
+  --hc-ink: var(--ink, #2a2724);
+  --hc-paper: var(--bg, #f4f1ec);
+  --hc-close: 40px;
+  --hc-gap: 14px;
+  --hc-pad: 20px;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--hc-pad);
+  padding-top: max(var(--hc-pad), env(safe-area-inset-top, 0px));
+  padding-right: max(var(--hc-pad), env(safe-area-inset-right, 0px));
+  padding-bottom: max(var(--hc-pad), env(safe-area-inset-bottom, 0px));
+  padding-left: max(var(--hc-pad), env(safe-area-inset-left, 0px));
+  background: rgba(244, 241, 236, 0.78);
+  animation: hc-veil 0.55s ease both;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .holiday-card {
+    background: rgba(244, 241, 236, 0.42);
+    -webkit-backdrop-filter: blur(18px) saturate(1.04);
+    backdrop-filter: blur(18px) saturate(1.04);
+  }
+}
+
+.holiday-card[hidden] {
+  display: none !important;
+}
+
+body.hc-open {
+  overflow: hidden;
+}
+
+.hc-sheet {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--hc-gap);
+  margin: 0;
+  animation: hc-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hc-sheet img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(520px, calc(100vw - (var(--hc-pad) * 2) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+  max-height: calc(100svh - (var(--hc-pad) * 2) - var(--hc-close) - var(--hc-gap) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  max-height: calc(100dvh - (var(--hc-pad) * 2) - var(--hc-close) - var(--hc-gap) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  object-fit: contain;
+  background: #f7f4ee;
+  box-shadow:
+    0 1px 2px rgba(42, 39, 36, 0.05),
+    0 22px 60px rgba(42, 39, 36, 0.16);
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.hc-close {
+  flex: none;
+  width: var(--hc-close);
+  height: var(--hc-close);
+  margin: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(42, 39, 36, 0.55);
+  border-radius: 50%;
+  background: var(--hc-paper);
+  color: var(--hc-ink);
+  box-shadow: 0 8px 22px rgba(42, 39, 36, 0.1);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hc-close svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+}
+
+.hc-close:hover {
+  background: var(--hc-ink);
+  color: var(--hc-paper);
+  border-color: var(--hc-ink);
+}
+
+.hc-close:active {
+  transform: scale(0.96);
+}
+
+.hc-close:focus {
+  outline: none;
+}
+
+/* Ring only after a keyboard user tabs — not on the automatic open focus. */
+.holiday-card.hc-kbd .hc-close:focus-visible {
+  outline: 1px solid var(--dot, #c4552f);
+  outline-offset: 4px;
+}
+
+.holiday-card.is-leaving {
+  animation: hc-veil-out 0.28s ease forwards;
+}
+
+.holiday-card.is-leaving .hc-sheet {
+  animation: hc-rise-out 0.28s ease forwards;
+}
+
+@keyframes hc-veil {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes hc-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes hc-veil-out {
+  to { opacity: 0; }
+}
+
+@keyframes hc-rise-out {
+  to { opacity: 0; transform: translateY(8px); }
+}
+
+@media (max-width: 700px), (max-height: 500px) {
+  .holiday-card {
+    --hc-close: 44px;
+    --hc-gap: 12px;
+    --hc-pad: 14px;
+  }
+
+  .hc-close svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-card,
+  .hc-sheet,
+  .holiday-card.is-leaving,
+  .holiday-card.is-leaving .hc-sheet {
+    animation: none;
+  }
+
+  .hc-close {
+    transition: none;
+  }
+}
+
+@media print {
+  .holiday-card {
+    display: none !important;
+  }
+}
